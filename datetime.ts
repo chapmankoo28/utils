@@ -15,7 +15,7 @@ type DateTimeParts = {
  * @param date Date to split.
  * @returns Parts keyed by `Intl.DateTimeFormatPart` type.
  */
-function formatDateToParts(date: Date, hour12 = false): DateTimeParts {
+export function formatDateToParts(date: Date, hour12 = false): DateTimeParts {
 	const formatter = new Intl.DateTimeFormat("zh-HK", {
 		year: "numeric",
 		month: "2-digit",
