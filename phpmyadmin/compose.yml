@@ -18,7 +18,7 @@ services:
     environment:
       MARIADB_ROOT_PASSWORD: 1234
     ports:
-      - "3306:3306"
+      - '3306:3306'
     volumes:
       - mariadb-data:/var/lib/mysql
     networks:
@@ -33,7 +33,7 @@ services:
       UPLOAD_LIMIT: 5M
       PMA_ARBITRARY: 1
     ports:
-      - "8080:80"
+      - '8080:80'
     volumes:
       # Keeps phpMyAdmin logins valid for 30 days.
       - ./config.user.inc.php:/etc/phpmyadmin/config.user.inc.php

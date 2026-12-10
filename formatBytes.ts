@@ -16,28 +16,21 @@
  * @example
  * formatBytes(1551859712); // "1.4 GB"
  */
-export function formatBytes(
-	bytes: number,
-	decimalPlaces = 1,
-	si = false,
-): string {
-	const thresh = si ? 1000 : 1024;
+export function formatBytes(bytes: number, decimalPlaces = 1, si = false): string {
+  const thresh = si ? 1000 : 1024;
 
-	if (Math.abs(bytes) < thresh) {
-		return bytes + " B";
-	}
+  if (Math.abs(bytes) < thresh) {
+    return bytes + ' B';
+  }
 
-	const units = ["KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
-	let u = -1;
-	const r = 10 ** decimalPlaces;
+  const units = ['KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+  let u = -1;
+  const r = 10 ** decimalPlaces;
 
-	do {
-		bytes /= thresh;
-		++u;
-	} while (
-		Math.round(Math.abs(bytes) * r) / r >= thresh &&
-		u < units.length - 1
-	);
+  do {
+    bytes /= thresh;
+    ++u;
+  } while (Math.round(Math.abs(bytes) * r) / r >= thresh && u < units.length - 1);
 
-	return bytes.toFixed(decimalPlaces) + " " + units[u];
+  return bytes.toFixed(decimalPlaces) + ' ' + units[u];
 }
